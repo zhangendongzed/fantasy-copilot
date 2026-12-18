@@ -1,0 +1,53 @@
+name: advice
+
+# Rebuilds the advice from public FPL data and publishes the app.
+# Only ciphertext is published: the team ID and the key live in repository secrets.
+on:
+  schedule:
+    - cron: "15 */3 * * *"        # every 3 hours
+  push:
+    branches: [main]
+    paths: ["notes/**", "engine/**", "app/**", ".github/workflows/advice.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the engine
+        env:
+          FC_TEAM: ${{ secrets.FC_TEAM }}
+          FC_KEY: ${{ secrets.FC_KEY }}
+        run: |
+          set -euo pipefail
+          notes=""
+          [ -f notes/latest.json ] && notes="--notes notes/latest.json"
+          python3 -I engine/copilot.py --team "$FC_TEAM" $notes --json /tmp/advice.json > /tmp/report.txt
+          mkdir -p site/data
+          cp -R app/index.html app/style.css app/app.js app/sw.js app/manifest.webmanifest app/icons site/
+          python3 -I engine/seal.py /tmp/advice.json site/data/advice.enc.json
+          printf 'User-agent: *\nDisallow: /\n' > site/robots.txt
+          echo "built gameweek $(python3 -c 'import json;print(json.load(open("/tmp/advice.json"))["gameweek"])')"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

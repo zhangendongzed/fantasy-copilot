@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fantasy Copilot</title>
+  <meta name="theme-color" content="#1e3a8a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Copilot">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="icons/icon-192.png" alt=""><span>Fantasy Copilot</span></div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="fpl" aria-selected="true">Premier League</button>
+      <button role="tab" data-tab="ucl" aria-selected="false">Champions League</button>
+    </nav>
+  </header>
+
+  <main id="fpl" class="pane">
+    <p class="loading">Loading this week's advice…</p>
+  </main>
+
+  <main id="ucl" class="pane" hidden>
+    <section class="card">
+      <h2>Champions League</h2>
+      <p>Coming before matchday 7. The next deadline is Wednesday 20 January, 01:45 in Singapore,
+        so you'll set your team on the Tuesday evening.</p>
+      <p class="muted">UEFA doesn't let other apps read your team, so you'll enter your 15 players here once.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p id="updated" class="muted"></p>
+    <details>
+      <summary>How the advice works</summary>
+      <p>Every few hours the copilot reads the Premier League's public Fantasy data: fixtures,
+        prices, injuries and how every player has really played (expected goals, assists,
+        minutes). It estimates each player's points for the next five gameweeks, then tries
+        thousands of transfer combinations to find the ones that add the most points, using
+        your free transfers and chips wisely.</p>
+      <p>Before each deadline it also reads the managers' press conferences and team news, and
+        adds anything the numbers can't see, like a late injury.</p>
+      <p>Points are estimates, not promises. Football is random: a good move can still blank,
+        and that's fine. Over a season, good decisions win.</p>
+    </details>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

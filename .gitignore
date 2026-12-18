@@ -1,0 +1,6 @@
+cache/
+__pycache__/
+*.pyc
+out/
+app/data/
+notes/*.local.json
